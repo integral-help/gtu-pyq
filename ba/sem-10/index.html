@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BA Semester 10 Question Papers — GTU</title><meta name="description" content="2 GTU subjects for Architecture (BA), Semester 10.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/ba/sem-10/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; BA semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Architecture &middot; BA &middot; Semester 10</h1>
+<span class="badge">2</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">2 shown</span></div>
+<ul class="grid" id="list"><li data-search="1105002 professional practice and valuation" data-papers="9" data-code="1105002" data-name="professional practice and valuation"><a class="card" href="../1105002/"><div class="cardtop"><span class="code">1105002</span><span class="meta">9 papers</span></div><div class="title">Professional Practice and Valuation</div></a></li><li data-search="2x105002 professional practice and valuation" data-papers="6" data-code="2X105002" data-name="professional practice and valuation"><a class="card" href="../2x105002/"><div class="cardtop"><span class="code">2X105002</span><span class="meta">6 papers</span></div><div class="title">Professional Practice and Valuation</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>

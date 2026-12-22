@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Semester 6 Question Papers — GTU</title><meta name="description" content="9 GTU subjects for Science (CS), Semester 6.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/cs/sem-6/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; CS semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Science &middot; CS &middot; Semester 6</h1>
+<span class="badge">9</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">9 shown</span></div>
+<ul class="grid" id="list"><li data-search="1360301 mobile application development" data-papers="2" data-code="1360301" data-name="mobile application development"><a class="card" href="../1360301/"><div class="cardtop"><span class="code">1360301</span><span class="meta">2 papers</span></div><div class="title">Mobile Application Development</div></a></li><li data-search="1360302 computer graphics" data-papers="2" data-code="1360302" data-name="computer graphics"><a class="card" href="../1360302/"><div class="cardtop"><span class="code">1360302</span><span class="meta">2 papers</span></div><div class="title">Computer Graphics</div></a></li><li data-search="1360303 fundamental of cloud computing" data-papers="2" data-code="1360303" data-name="fundamental of cloud computing"><a class="card" href="../1360303/"><div class="cardtop"><span class="code">1360303</span><span class="meta">2 papers</span></div><div class="title">Fundamental of Cloud Computing</div></a></li><li data-search="1360304 compiler design" data-papers="2" data-code="1360304" data-name="compiler design"><a class="card" href="../1360304/"><div class="cardtop"><span class="code">1360304</span><span class="meta">2 papers</span></div><div class="title">Compiler Design</div></a></li><li data-search="1360305 it security and audit" data-papers="2" data-code="1360305" data-name="it security and audit"><a class="card" href="../1360305/"><div class="cardtop"><span class="code">1360305</span><span class="meta">2 papers</span></div><div class="title">IT Security and Audit</div></a></li><li data-search="1360501 design and analysis of algorithm" data-papers="3" data-code="1360501" data-name="design and analysis of algorithm"><a class="card" href="../1360501/"><div class="cardtop"><span class="code">1360501</span><span class="meta">3 papers</span></div><div class="title">DESIGN AND ANALYSIS OF ALGORITHM</div></a></li><li data-search="1360502 computer graphics" data-papers="3" data-code="1360502" data-name="computer graphics"><a class="card" href="../1360502/"><div class="cardtop"><span class="code">1360502</span><span class="meta">3 papers</span></div><div class="title">COMPUTER GRAPHICS</div></a></li><li data-search="1360503 e-business and cyber law" data-papers="2" data-code="1360503" data-name="e-business and cyber law"><a class="card" href="../1360503/"><div class="cardtop"><span class="code">1360503</span><span class="meta">2 papers</span></div><div class="title">E-BUSINESS AND CYBER LAW</div></a></li><li data-search="1360504 compiler design" data-papers="2" data-code="1360504" data-name="compiler design"><a class="card" href="../1360504/"><div class="cardtop"><span class="code">1360504</span><span class="meta">2 papers</span></div><div class="title">COMPILER DESIGN</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BL Semester 7 Question Papers — GTU</title><meta name="description" content="8 GTU subjects for Other (BL), Semester 7.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/bl/sem-7/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; BL semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Other &middot; BL &middot; Semester 7</h1>
+<span class="badge">8</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">8 shown</span></div>
+<ul class="grid" id="list"><li data-search="1075501 introduction to regional planning" data-papers="4" data-code="1075501" data-name="introduction to regional planning"><a class="card" href="../1075501/"><div class="cardtop"><span class="code">1075501</span><span class="meta">4 papers</span></div><div class="title">Introduction to regional planning</div></a></li><li data-search="1075502 urban and rural governance" data-papers="4" data-code="1075502" data-name="urban and rural governance"><a class="card" href="../1075502/"><div class="cardtop"><span class="code">1075502</span><span class="meta">4 papers</span></div><div class="title">Urban and Rural Governance</div></a></li><li data-search="1075503 urban finance" data-papers="4" data-code="1075503" data-name="urban finance"><a class="card" href="../1075503/"><div class="cardtop"><span class="code">1075503</span><span class="meta">4 papers</span></div><div class="title">Urban finance</div></a></li><li data-search="1075505 rural development &amp; management" data-papers="1" data-code="1075505" data-name="rural development &amp; management"><a class="card" href="../1075505/"><div class="cardtop"><span class="code">1075505</span><span class="meta">1 paper</span></div><div class="title">Rural Development &amp; Management</div></a></li><li data-search="1075506 land development" data-papers="3" data-code="1075506" data-name="land development"><a class="card" href="../1075506/"><div class="cardtop"><span class="code">1075506</span><span class="meta">3 papers</span></div><div class="title">Land development</div></a></li><li data-search="1075507 disaster risk mitigation and management" data-papers="3" data-code="1075507" data-name="disaster risk mitigation and management"><a class="card" href="../1075507/"><div class="cardtop"><span class="code">1075507</span><span class="meta">3 papers</span></div><div class="title">Disaster Risk Mitigation and Management</div></a></li><li data-search="1075509 mass transportation" data-papers="1" data-code="1075509" data-name="mass transportation"><a class="card" href="../1075509/"><div class="cardtop"><span class="code">1075509</span><span class="meta">1 paper</span></div><div class="title">Mass Transportation</div></a></li><li data-search="1075511 metropolitan planning, development &amp; management" data-papers="5" data-code="1075511" data-name="metropolitan planning, development &amp; management"><a class="card" href="../1075511/"><div class="cardtop"><span class="code">1075511</span><span class="meta">5 papers</span></div><div class="title">Metropolitan Planning, Development &amp; Management</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BB Semester 5 Question Papers — GTU</title><meta name="description" content="8 GTU subjects for Other (BB), Semester 5.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/bb/sem-5/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; BB semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Other &middot; BB &middot; Semester 5</h1>
+<span class="badge">8</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">8 shown</span></div>
+<ul class="grid" id="list"><li data-search="1550101 research methodology" data-papers="3" data-code="1550101" data-name="research methodology"><a class="card" href="../1550101/"><div class="cardtop"><span class="code">1550101</span><span class="meta">3 papers</span></div><div class="title">Research Methodology</div></a></li><li data-search="1550102 advance marketing management" data-papers="2" data-code="1550102" data-name="advance marketing management"><a class="card" href="../1550102/"><div class="cardtop"><span class="code">1550102</span><span class="meta">2 papers</span></div><div class="title">Advance Marketing Management</div></a></li><li data-search="1550103 corporate finance" data-papers="2" data-code="1550103" data-name="corporate finance"><a class="card" href="../1550103/"><div class="cardtop"><span class="code">1550103</span><span class="meta">2 papers</span></div><div class="title">Corporate Finance</div></a></li><li data-search="1550104 human resource development" data-papers="2" data-code="1550104" data-name="human resource development"><a class="card" href="../1550104/"><div class="cardtop"><span class="code">1550104</span><span class="meta">2 papers</span></div><div class="title">Human Resource Development</div></a></li><li data-search="1550105 advance production and operation management" data-papers="2" data-code="1550105" data-name="advance production and operation management"><a class="card" href="../1550105/"><div class="cardtop"><span class="code">1550105</span><span class="meta">2 papers</span></div><div class="title">Advance Production and Operation Management</div></a></li><li data-search="1550106 indian financial system" data-papers="2" data-code="1550106" data-name="indian financial system"><a class="card" href="../1550106/"><div class="cardtop"><span class="code">1550106</span><span class="meta">2 papers</span></div><div class="title">Indian Financial System</div></a></li><li data-search="1550107 sales management and crm" data-papers="2" data-code="1550107" data-name="sales management and crm"><a class="card" href="../1550107/"><div class="cardtop"><span class="code">1550107</span><span class="meta">2 papers</span></div><div class="title">Sales Management and CRM</div></a></li><li data-search="1550108 performance management and compensation" data-papers="2" data-code="1550108" data-name="performance management and compensation"><a class="card" href="../1550108/"><div class="cardtop"><span class="code">1550108</span><span class="meta">2 papers</span></div><div class="title">Performance Management and Compensation</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>

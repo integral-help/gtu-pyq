@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BC Semester 4 Question Papers — GTU</title><meta name="description" content="7 GTU subjects for Other (BC), Semester 4.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/bc/sem-4/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; BC semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Other &middot; BC &middot; Semester 4</h1>
+<span class="badge">7</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">7 shown</span></div>
+<ul class="grid" id="list"><li data-search="bc04001011 design and analysis of algorithms" data-papers="1" data-code="BC04001011" data-name="design and analysis of algorithms"><a class="card" href="../bc04001011/"><div class="cardtop"><span class="code">BC04001011</span><span class="meta">1 paper</span></div><div class="title">Design and Analysis of Algorithms</div></a></li><li data-search="bc04001021 software engineering" data-papers="1" data-code="BC04001021" data-name="software engineering"><a class="card" href="../bc04001021/"><div class="cardtop"><span class="code">BC04001021</span><span class="meta">1 paper</span></div><div class="title">Software Engineering</div></a></li><li data-search="bc04001031 cryptography and network security" data-papers="1" data-code="BC04001031" data-name="cryptography and network security"><a class="card" href="../bc04001031/"><div class="cardtop"><span class="code">BC04001031</span><span class="meta">1 paper</span></div><div class="title">Cryptography and Network Security</div></a></li><li data-search="bc04001041 programming with python" data-papers="1" data-code="BC04001041" data-name="programming with python"><a class="card" href="../bc04001041/"><div class="cardtop"><span class="code">BC04001041</span><span class="meta">1 paper</span></div><div class="title">Programming with Python</div></a></li><li data-search="bc04001051 mobile application development" data-papers="1" data-code="BC04001051" data-name="mobile application development"><a class="card" href="../bc04001051/"><div class="cardtop"><span class="code">BC04001051</span><span class="meta">1 paper</span></div><div class="title">Mobile Application Development</div></a></li><li data-search="bc04001061 introduction to ui/ux" data-papers="1" data-code="BC04001061" data-name="introduction to ui/ux"><a class="card" href="../bc04001061/"><div class="cardtop"><span class="code">BC04001061</span><span class="meta">1 paper</span></div><div class="title">Introduction to UI/UX</div></a></li><li data-search="bc04001071 environmental science and sustainability" data-papers="1" data-code="BC04001071" data-name="environmental science and sustainability"><a class="card" href="../bc04001071/"><div class="cardtop"><span class="code">BC04001071</span><span class="meta">1 paper</span></div><div class="title">Environmental Science and Sustainability</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>

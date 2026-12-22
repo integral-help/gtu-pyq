@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BB Semester 6 Question Papers — GTU</title><meta name="description" content="9 GTU subjects for Other (BB), Semester 6.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/bb/sem-6/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; BB semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Other &middot; BB &middot; Semester 6</h1>
+<span class="badge">9</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">9 shown</span></div>
+<ul class="grid" id="list"><li data-search="1560102 strategic management" data-papers="2" data-code="1560102" data-name="strategic management"><a class="card" href="../1560102/"><div class="cardtop"><span class="code">1560102</span><span class="meta">2 papers</span></div><div class="title">Strategic Management</div></a></li><li data-search="1560103 direct &amp; indirect taxation" data-papers="2" data-code="1560103" data-name="direct &amp; indirect taxation"><a class="card" href="../1560103/"><div class="cardtop"><span class="code">1560103</span><span class="meta">2 papers</span></div><div class="title">DIRECT &amp; INDIRECT TAXATION</div></a></li><li data-search="1560104 entrepreneurship" data-papers="2" data-code="1560104" data-name="entrepreneurship"><a class="card" href="../1560104/"><div class="cardtop"><span class="code">1560104</span><span class="meta">2 papers</span></div><div class="title">ENTREPRENEURSHIP</div></a></li><li data-search="1560105 management of financial services" data-papers="2" data-code="1560105" data-name="management of financial services"><a class="card" href="../1560105/"><div class="cardtop"><span class="code">1560105</span><span class="meta">2 papers</span></div><div class="title">MANAGEMENT OF FINANCIAL SERVICES</div></a></li><li data-search="1560106 indian banking system" data-papers="2" data-code="1560106" data-name="indian banking system"><a class="card" href="../1560106/"><div class="cardtop"><span class="code">1560106</span><span class="meta">2 papers</span></div><div class="title">INDIAN BANKING SYSTEM</div></a></li><li data-search="1560107 services marketing" data-papers="2" data-code="1560107" data-name="services marketing"><a class="card" href="../1560107/"><div class="cardtop"><span class="code">1560107</span><span class="meta">2 papers</span></div><div class="title">SERVICES MARKETING</div></a></li><li data-search="1560108 digital marketing" data-papers="2" data-code="1560108" data-name="digital marketing"><a class="card" href="../1560108/"><div class="cardtop"><span class="code">1560108</span><span class="meta">2 papers</span></div><div class="title">DIGITAL MARKETING</div></a></li><li data-search="1560109 strategic human resources management" data-papers="2" data-code="1560109" data-name="strategic human resources management"><a class="card" href="../1560109/"><div class="cardtop"><span class="code">1560109</span><span class="meta">2 papers</span></div><div class="title">STRATEGIC HUMAN RESOURCES MANAGEMENT</div></a></li><li data-search="1560110 hr competencies" data-papers="2" data-code="1560110" data-name="hr competencies"><a class="card" href="../1560110/"><div class="cardtop"><span class="code">1560110</span><span class="meta">2 papers</span></div><div class="title">HR COMPETENCIES</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>

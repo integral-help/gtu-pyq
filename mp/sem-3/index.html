@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MP Semester 3 Question Papers — GTU</title><meta name="description" content="8 GTU subjects for Pharmacy (MP), Semester 3.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/mp/sem-3/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; MP semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Pharmacy &middot; MP &middot; Semester 3</h1>
+<span class="badge">8</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">8 shown</span></div>
+<ul class="grid" id="list"><li data-search="1931501 drug regulation and regulatory authority" data-papers="1" data-code="1931501" data-name="drug regulation and regulatory authority"><a class="card" href="../1931501/"><div class="cardtop"><span class="code">1931501</span><span class="meta">1 paper</span></div><div class="title">Drug Regulation and Regulatory Authority</div></a></li><li data-search="1931601 regulatory affairs-ii" data-papers="1" data-code="1931601" data-name="regulatory affairs-ii"><a class="card" href="../1931601/"><div class="cardtop"><span class="code">1931601</span><span class="meta">1 paper</span></div><div class="title">Regulatory Affairs-II</div></a></li><li data-search="930001 experimental design and patents" data-papers="5" data-code="930001" data-name="experimental design and patents"><a class="card" href="../930001/"><div class="cardtop"><span class="code">930001</span><span class="meta">5 papers</span></div><div class="title">Experimental Design and Patents</div></a></li><li data-search="930101 advanced medicinal chemistry" data-papers="1" data-code="930101" data-name="advanced medicinal chemistry"><a class="card" href="../930101/"><div class="cardtop"><span class="code">930101</span><span class="meta">1 paper</span></div><div class="title">Advanced Medicinal Chemistry</div></a></li><li data-search="930102 novel drug delivery system part-ii" data-papers="5" data-code="930102" data-name="novel drug delivery system part-ii"><a class="card" href="../930102/"><div class="cardtop"><span class="code">930102</span><span class="meta">5 papers</span></div><div class="title">Novel Drug Delivery System Part-II</div></a></li><li data-search="930103 clinical research and pharmacy practice" data-papers="1" data-code="930103" data-name="clinical research and pharmacy practice"><a class="card" href="../930103/"><div class="cardtop"><span class="code">930103</span><span class="meta">1 paper</span></div><div class="title">Clinical Research and Pharmacy Practice</div></a></li><li data-search="930104 validation and product development" data-papers="5" data-code="930104" data-name="validation and product development"><a class="card" href="../930104/"><div class="cardtop"><span class="code">930104</span><span class="meta">5 papers</span></div><div class="title">Validation and Product Development</div></a></li><li data-search="930107 pharmaceutical and cosmetic analysis" data-papers="1" data-code="930107" data-name="pharmaceutical and cosmetic analysis"><a class="card" href="../930107/"><div class="cardtop"><span class="code">930107</span><span class="meta">1 paper</span></div><div class="title">Pharmaceutical and Cosmetic Analysis</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>

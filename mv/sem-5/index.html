@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MV Semester 5 Question Papers — GTU</title><meta name="description" content="11 GTU subjects for Other (MV), Semester 5.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/mv/sem-5/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; MV semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Other &middot; MV &middot; Semester 5</h1>
+<span class="badge">11</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">11 shown</span></div>
+<ul class="grid" id="list"><li data-search="4559911 sales and distribution management" data-papers="2" data-code="4559911" data-name="sales and distribution management"><a class="card" href="../4559911/"><div class="cardtop"><span class="code">4559911</span><span class="meta">2 papers</span></div><div class="title">Sales and Distribution Management</div></a></li><li data-search="4559912 product and brand management" data-papers="2" data-code="4559912" data-name="product and brand management"><a class="card" href="../4559912/"><div class="cardtop"><span class="code">4559912</span><span class="meta">2 papers</span></div><div class="title">Product and Brand Management</div></a></li><li data-search="4559921 financial derivatives" data-papers="1" data-code="4559921" data-name="financial derivatives"><a class="card" href="../4559921/"><div class="cardtop"><span class="code">4559921</span><span class="meta">1 paper</span></div><div class="title">Financial Derivatives</div></a></li><li data-search="4559922 international finance" data-papers="1" data-code="4559922" data-name="international finance"><a class="card" href="../4559922/"><div class="cardtop"><span class="code">4559922</span><span class="meta">1 paper</span></div><div class="title">International Finance</div></a></li><li data-search="4559931 human resource audit (hra)" data-papers="2" data-code="4559931" data-name="human resource audit (hra)"><a class="card" href="../4559931/"><div class="cardtop"><span class="code">4559931</span><span class="meta">2 papers</span></div><div class="title">Human Resource Audit (HRA)</div></a></li><li data-search="4559932 human resource planning and development" data-papers="2" data-code="4559932" data-name="human resource planning and development"><a class="card" href="../4559932/"><div class="cardtop"><span class="code">4559932</span><span class="meta">2 papers</span></div><div class="title">HUMAN RESOURCE PLANNING AND DEVELOPMENT</div></a></li><li data-search="4559971 operations research" data-papers="2" data-code="4559971" data-name="operations research"><a class="card" href="../4559971/"><div class="cardtop"><span class="code">4559971</span><span class="meta">2 papers</span></div><div class="title">Operations Research</div></a></li><li data-search="4559972 materials management" data-papers="3" data-code="4559972" data-name="materials management"><a class="card" href="../4559972/"><div class="cardtop"><span class="code">4559972</span><span class="meta">3 papers</span></div><div class="title">Materials Management</div></a></li><li data-search="4559986 management control systems" data-papers="3" data-code="4559986" data-name="management control systems"><a class="card" href="../4559986/"><div class="cardtop"><span class="code">4559986</span><span class="meta">3 papers</span></div><div class="title">Management Control Systems</div></a></li><li data-search="4559993 management of industrial relations and labour laws" data-papers="1" data-code="4559993" data-name="management of industrial relations and labour laws"><a class="card" href="../4559993/"><div class="cardtop"><span class="code">4559993</span><span class="meta">1 paper</span></div><div class="title">Management of Industrial Relations and Labour Laws</div></a></li><li data-search="4559997 logistics and supply chain management" data-papers="1" data-code="4559997" data-name="logistics and supply chain management"><a class="card" href="../4559997/"><div class="cardtop"><span class="code">4559997</span><span class="meta">1 paper</span></div><div class="title">Logistics and Supply Chain Management</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>

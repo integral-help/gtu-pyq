@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BS Semester 2 Question Papers — GTU</title><meta name="description" content="4 GTU subjects for Science (BS), Semester 2.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/bs/sem-2/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; BS semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Science &middot; BS &middot; Semester 2</h1>
+<span class="badge">4</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">4 shown</span></div>
+<ul class="grid" id="list"><li data-search="bs02001011 cell biology" data-papers="2" data-code="BS02001011" data-name="cell biology"><a class="card" href="../bs02001011/"><div class="cardtop"><span class="code">BS02001011</span><span class="meta">2 papers</span></div><div class="title">Cell Biology</div></a></li><li data-search="bs02001021 molecular biology" data-papers="2" data-code="BS02001021" data-name="molecular biology"><a class="card" href="../bs02001021/"><div class="cardtop"><span class="code">BS02001021</span><span class="meta">2 papers</span></div><div class="title">Molecular Biology</div></a></li><li data-search="bs02001031 biophysical techniques" data-papers="3" data-code="BS02001031" data-name="biophysical techniques"><a class="card" href="../bs02001031/"><div class="cardtop"><span class="code">BS02001031</span><span class="meta">3 papers</span></div><div class="title">Biophysical Techniques</div></a></li><li data-search="bs02001051 haematology" data-papers="2" data-code="BS02001051" data-name="haematology"><a class="card" href="../bs02001051/"><div class="cardtop"><span class="code">BS02001051</span><span class="meta">2 papers</span></div><div class="title">Haematology</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>

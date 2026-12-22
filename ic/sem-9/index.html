@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC Semester 9 Question Papers — GTU</title><meta name="description" content="11 GTU subjects for Other (IC), Semester 9.">
+<link rel="canonical" href="https://integral-help.github.io/gtu-pyq/ic/sem-9/"><meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; IC semesters</a>
+<div class="headline" style="margin-top:10px"><h1>Other &middot; IC &middot; Semester 9</h1>
+<span class="badge">11</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
+</header>
+<div class="chips" id="sortRow"><span class="lbl">Sort</span>
+<button class="chip" data-sort="code" aria-pressed="true">Code</button>
+<button class="chip" data-sort="papers" aria-pressed="false">Most papers</button>
+<button class="chip" data-sort="name" aria-pressed="false">A–Z</button></div>
+<main><div class="rowhead"><h2>Subjects</h2><span class="count" id="shown">11 shown</span></div>
+<ul class="grid" id="list"><li data-search="2698601 design pattern" data-papers="8" data-code="2698601" data-name="design pattern"><a class="card" href="../2698601/"><div class="cardtop"><span class="code">2698601</span><span class="meta">8 papers</span></div><div class="title">Design Pattern</div></a></li><li data-search="2698603 ethics in computing" data-papers="8" data-code="2698603" data-name="ethics in computing"><a class="card" href="../2698603/"><div class="cardtop"><span class="code">2698603</span><span class="meta">8 papers</span></div><div class="title">Ethics in Computing</div></a></li><li data-search="2698604 project management" data-papers="8" data-code="2698604" data-name="project management"><a class="card" href="../2698604/"><div class="cardtop"><span class="code">2698604</span><span class="meta">8 papers</span></div><div class="title">Project Management</div></a></li><li data-search="2698606 flutter application development" data-papers="8" data-code="2698606" data-name="flutter application development"><a class="card" href="../2698606/"><div class="cardtop"><span class="code">2698606</span><span class="meta">8 papers</span></div><div class="title">Flutter Application Development</div></a></li><li data-search="2698607 internet of things" data-papers="7" data-code="2698607" data-name="internet of things"><a class="card" href="../2698607/"><div class="cardtop"><span class="code">2698607</span><span class="meta">7 papers</span></div><div class="title">Internet of Things</div></a></li><li data-search="4490601 design &amp; analysis of algorithms" data-papers="14" data-code="4490601" data-name="design &amp; analysis of algorithms"><a class="card" href="../4490601/"><div class="cardtop"><span class="code">4490601</span><span class="meta">14 papers</span></div><div class="title">Design &amp; Analysis of Algorithms</div></a></li><li data-search="4490602 java web technologies" data-papers="15" data-code="4490602" data-name="java web technologies"><a class="card" href="../4490602/"><div class="cardtop"><span class="code">4490602</span><span class="meta">15 papers</span></div><div class="title">Java Web Technologies</div></a></li><li data-search="4490603 web design methodology" data-papers="14" data-code="4490603" data-name="web design methodology"><a class="card" href="../4490603/"><div class="cardtop"><span class="code">4490603</span><span class="meta">14 papers</span></div><div class="title">Web Design Methodology</div></a></li><li data-search="4490606 cloud computing" data-papers="7" data-code="4490606" data-name="cloud computing"><a class="card" href="../4490606/"><div class="cardtop"><span class="code">4490606</span><span class="meta">7 papers</span></div><div class="title">Cloud Computing</div></a></li><li data-search="4490607 data visualization" data-papers="2" data-code="4490607" data-name="data visualization"><a class="card" href="../4490607/"><div class="cardtop"><span class="code">4490607</span><span class="meta">2 papers</span></div><div class="title">Data Visualization</div></a></li><li data-search="4490608 search engine techniques" data-papers="11" data-code="4490608" data-name="search engine techniques"><a class="card" href="../4490608/"><div class="cardtop"><span class="code">4490608</span><span class="meta">11 papers</span></div><div class="title">Search Engine Techniques</div></a></li></ul>
+<div class="empty" id="empty" style="display:none">Nothing matches. Try another word.</div>
+</main>
+  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
+  Papers link to GTU's own servers &middot;
+  <a href="https://gtu.ac.in/student-corner/examination/question-paper-repository" target="_blank" rel="noopener">source</a></footer>
+</div>
+<script>(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.getElementById('list').children),
+shown=document.getElementById('shown'),empty=document.getElementById('empty');
+q.addEventListener('input',function(){
+var t=q.value.trim().toLowerCase(),n=0;
+items.forEach(function(li){var ok=!t||li.dataset.search.indexOf(t)!==-1;li.style.display=ok?'':'none';if(ok)n++;});
+shown.textContent=n+' shown';empty.style.display=n?'none':'block';});
+document.getElementById('sortRow').addEventListener('click',function(e){
+var b=e.target.closest('.chip');if(!b)return;
+[].slice.call(this.querySelectorAll('.chip')).forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+var k=b.dataset.sort,list=document.getElementById('list');
+var arr=[].slice.call(list.children);
+arr.sort(function(a,b){
+ if(k==='papers')return (+b.dataset.papers)-(+a.dataset.papers)||a.dataset.code.localeCompare(b.dataset.code);
+ if(k==='name')return a.dataset.name.localeCompare(b.dataset.name);
+ return a.dataset.code.localeCompare(b.dataset.code);});
+arr.forEach(function(li){list.appendChild(li);});});})();</script>
+</body></html>
