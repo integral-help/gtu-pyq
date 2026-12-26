@@ -67,6 +67,16 @@ font-size:12px;color:var(--dim);line-height:1.55}
 footer{padding:14px 16px 26px;border-top:1px solid var(--line);font-size:11.5px;color:var(--out);
 font-family:var(--mono);line-height:1.7}
 footer a{color:var(--cobalt)}
+.replink{display:block;margin-top:14px;padding:12px;background:var(--tint);border:1px solid var(--cobalt);
+border-radius:2px;font-size:13.5px;color:var(--cobalt);line-height:1.45}
+.replink b{font-weight:700}
+ul.rep-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+li.rep{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px}
+.reptop{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--cobalt);margin-bottom:6px}
+.repmarks{color:var(--out)}
+.reptext{font-size:14.5px;line-height:1.4;font-weight:500}
+.repses{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seschip{font-family:var(--mono);font-size:11px;padding:4px 7px;border:1px solid var(--line);border-radius:2px;color:var(--dim);background:var(--paper)}
 .fast{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
 .fast .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--out);text-transform:uppercase}
 .fast a{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--cobalt);border:1px solid var(--line);border-radius:2px;padding:5px 8px;background:var(--paper)}
