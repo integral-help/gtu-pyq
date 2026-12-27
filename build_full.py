@@ -134,6 +134,27 @@ font-size:12px;color:var(--dim);line-height:1.55}
 footer{padding:14px 16px 26px;border-top:1px solid var(--line);font-size:11.5px;color:var(--out);
 font-family:var(--mono);line-height:1.7}
 footer a{color:var(--cobalt)}
+.ans{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px;margin-bottom:8px}
+.anst{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.ansname{font-size:15px;font-weight:600;line-height:1.35}
+.ansmeta{font-family:var(--mono);font-size:11.5px;color:var(--out);margin-top:4px}
+.ansrow{margin-top:10px}
+.repbody{margin-top:8px}
+.repitem{border-top:1px solid var(--line);padding:9px 0}
+.repc{font-family:var(--mono);font-size:11px;color:var(--cobalt);margin-bottom:3px}
+.rept{font-size:14px;line-height:1.4}
+.hint{font-family:var(--mono);font-size:11px;color:var(--out);margin:10px 0 0}
+.replink{display:block;margin-top:14px;padding:15px 14px;background:var(--tint);
+border:2px solid var(--cobalt);border-radius:2px;font-size:15px;font-weight:600;color:var(--cobalt);
+line-height:1.45;letter-spacing:-.1px}
+.replink b{font-weight:700}
+ul.rep-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+li.rep{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px}
+.reptop{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--cobalt);margin-bottom:6px}
+.repmarks{color:var(--out)}
+.reptext{font-size:14.5px;line-height:1.4;font-weight:500}
+.repses{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seschip{font-family:var(--mono);font-size:11px;padding:4px 7px;border:1px solid var(--line);border-radius:2px;color:var(--dim);background:var(--paper)}
 .fast{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
 .fast .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--out);text-transform:uppercase}
 .fast a{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--cobalt);border:1px solid var(--line);border-radius:2px;padding:5px 8px;background:var(--paper)}
@@ -166,8 +187,14 @@ def shell_light(title, canonical, body):
             f'<link rel="stylesheet" href="../../../style.css"></head><body>{body}</body></html>')
 
 
+REPEATS = {}
+
+
 def load():
     archive = json.load(open(os.path.join(HERE, "archive.json"), encoding="utf-8"))["papers"]
+    rp = os.path.join(HERE, "repeats.json")
+    if os.path.exists(rp):
+        REPEATS.update(json.load(open(rp, encoding="utf-8")))
     named = json.load(open(os.path.join(HERE, "archive-named.json"), encoding="utf-8"))["subjects"]
 
     info = {(s["course"], s["code"]): s for s in named}
@@ -220,7 +247,8 @@ def build_home(subjects, course_family, archive):
 </header>
 <div class="fast"><span class="lbl">Fastest</span>
 <a href="be/sem-3/">BE · Sem 3</a><a href="be/sem-5/">BE · Sem 5</a>
-<a href="di/">DI · Diploma</a><a href="mb/">MBA</a></div>
+<a href="di/">DI · Diploma</a><a href="mb/">MBA</a>
+<a href="helper/">Ask the helper</a></div>
 <main>
 <div class="rowhead"><h2>Programmes</h2><span class="count">{len(archive)} papers &middot; 18 sessions</span></div>
 {''.join(blocks)}
@@ -348,6 +376,10 @@ def build_subject(s):
              + "".join(f'<button class="chip" data-season="" data-year="{esc(y)}" aria-pressed="false">{esc(y)}</button>'
                        for y in years) + '</div>')
 
+    rep = REPEATS.get(f'{s["course"]}|{s["code"]}')
+    rep_link = (f'<a class="replink" href="repeats/"><b>What repeats</b> &middot; '
+                f'{len(rep["items"])} questions seen in more than one of the {rep["papers"]} papers &rarr;</a>'
+                if rep else "")
     n = len(s["papers"])
     meta = " · ".join(x for x in [s["family"], s["course"],
                                   f"Sem {s['semester']}" if s["semester"] else ""] if x)
@@ -358,6 +390,7 @@ def build_subject(s):
 <span class="meta">{esc(meta)}</span></div>
 <h1>{esc(s["name"] or s["code"])}</h1>
 <p class="sub">{n} paper{"s" if n != 1 else ""} &middot; {esc(session_label(s["papers"][0]["session"]))} to {esc(session_label(s["papers"][-1]["session"]))}</p></div>
+    {rep_link}
     {chips}
 {''.join(blocks)}
 <div class="note"><b>What this page is.</b> Every GTU question paper for <b>{esc(s["code"])}</b> that the
@@ -369,6 +402,154 @@ university archive lists, newest first. Each paper opens on GTU's own servers.</
     return shell(f"{s['code']} {s['name']} Question Papers — GTU",
                  f"All {n} GTU question papers for {s['code']} {s['name']}, newest first.",
                  f"{BASE_URL}/{slug(s['course'])}/{slug(s['code'])}/", body, up="../../")
+
+
+def build_repeats(s, rep):
+    url_by_session = {p["session"]: p["url"] for p in s["papers"]}
+    rows = []
+    for it in rep["items"]:
+        chips = "".join(
+            f'<a class="seschip" href="{esc(url_by_session.get(x, "#"))}" target="_blank" rel="noopener">'
+            f'{esc(session_label(x))}</a>' for x in it["sessions"])
+        rows.append(
+            f'<li class="rep"><div class="reptop"><span class="repcount">{it["count"]} of {rep["papers"]}</span>'
+            f'<span class="repmarks">{esc(it["marks"])} marks</span></div>'
+            f'<div class="reptext">{esc(it["text"])}</div>'
+            f'<div class="repses">{chips}</div></li>')
+
+    body = f"""<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; {esc(s["name"] or s["code"])}</a></header>
+<main>
+<div class="titleblock"><div class="cardtop"><span class="code">{esc(s["code"])}</span>
+<span class="meta">{esc(s["family"])} &middot; {esc(s["course"])}</span></div>
+<h1>What repeats</h1>
+<p class="sub">{rep.get("total", len(rep["items"]))} questions came back in more than one of the {rep["papers"]} papers &middot; showing the {len(rep["items"])} most repeated</p></div>
+<ul class="rep-list">{''.join(rows)}</ul>
+<div class="note"><b>How this is counted.</b> Every question printed in the {rep["papers"]} papers listed for
+{esc(s["code"])} was read, and questions with the same wording were grouped. The count is how many papers
+that question appeared in. Tap a session to open the paper it came from and check it yourself.</div>
+</main>
+{FOOTER}
+</div>"""
+    return shell(f"What repeats — {s['code']} {s['name']} | GTU",
+                 f"The questions that repeat across the {rep['papers']} GTU papers for {s['code']} {s['name']}.",
+                 f"{BASE_URL}/{slug(s['course'])}/{slug(s['code'])}/repeats/", body, up="../../../")
+
+
+
+HELPER_JS = """(function(){
+  var q = document.getElementById('q'), out = document.getElementById('out'), hint = document.getElementById('hint');
+  var INDEX = null, REPS = {}, names = [];
+  function load(){
+    fetch('../bot-index.json').then(function(r){ return r.json(); }).then(function(d){
+      INDEX = d; names = d.map(function(x){ return (x.n || '').toLowerCase(); });
+      hint.textContent = d.length.toLocaleString() + ' subjects loaded';
+    }).catch(function(){ hint.textContent = 'Could not load the data. Reload the page.'; });
+  }
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  function show(list){ out.innerHTML = ''; list.forEach(function(n){ out.appendChild(n); }); }
+  function subjectCard(x){
+    var box = el('div', 'ans');
+    var top = el('div', 'anst');
+    top.appendChild(el('span', 'code', x.c));
+    if (x.s) top.appendChild(el('span', 'meta', 'Sem ' + x.s));
+    box.appendChild(top);
+    box.appendChild(el('div', 'ansname', x.n || x.c));
+    box.appendChild(el('div', 'ansmeta', x.p + ' paper' + (x.p === 1 ? '' : 's') + ' \u00b7 ' + x.k));
+    var row = el('div', 'ansrow');
+    var a = el('a', 'open', 'Open papers');
+    a.href = '../' + x.k.toLowerCase() + '/' + x.c.toLowerCase() + '/';
+    row.appendChild(a);
+    box.appendChild(row);
+    return box;
+  }
+  function repeatsFor(x){
+    var box = el('div', 'ans');
+    box.appendChild(el('div', 'ansname', 'What repeats \u2014 ' + (x.n || x.c)));
+    var body = el('div', 'repbody', 'Looking up\u2026');
+    box.appendChild(body);
+    var key = x.k.toLowerCase();
+    function draw(map){
+      var items = map && map[x.c];
+      body.textContent = '';
+      if (!items || !items.length){ body.textContent = 'No repeated questions found for ' + x.c + '.'; return; }
+      items.slice(0, 24).forEach(function(it){
+        var r = el('div', 'repitem');
+        r.appendChild(el('div', 'repc', it[1] + ' of ' + x.p + (it[2] ? '  \u00b7  ' + it[2] + ' marks' : '')));
+        r.appendChild(el('div', 'rept', it[0]));
+        body.appendChild(r);
+      });
+      var a = el('a', 'open', 'All repeats for ' + x.c);
+      a.href = '../' + key + '/' + x.c.toLowerCase() + '/repeats/';
+      body.appendChild(a);
+    }
+    if (REPS[key]) { draw(REPS[key]); return box; }
+    fetch('../bot-repeats-' + key + '.json').then(function(r){ return r.json(); }).then(function(d){
+      REPS[key] = d; draw(d);
+    }).catch(function(){ body.textContent = 'Could not load the repeats for ' + x.c + '.'; });
+    return box;
+  }
+  function findCode(t){
+    if (!INDEX) return null;
+    var m = t.match(/[a-z0-9]{4,}/g) || [];
+    for (var i = 0; i < m.length; i++){
+      for (var j = 0; j < INDEX.length; j++){
+        if (INDEX[j].c.toLowerCase() === m[i]) return INDEX[j];
+      }
+    }
+    return null;
+  }
+  function ask(){
+    var t = q.value.trim().toLowerCase();
+    if (!t) { out.innerHTML = ''; return; }
+    if (!INDEX) { out.innerHTML = '<div class="ans">Still loading the data\u2026</div>'; return; }
+    var code = findCode(t);
+    if (code){
+      if (t.indexOf('repeat') !== -1) { show([repeatsFor(code)]); return; }
+      show([subjectCard(code)]);
+      return;
+    }
+    var hits = [];
+    for (var i = 0; i < INDEX.length && hits.length < 12; i++){
+      var x = INDEX[i];
+      if ((x.n || '').toLowerCase().indexOf(t) !== -1 || x.c.toLowerCase().indexOf(t) !== -1) hits.push(x);
+    }
+    if (!hits.length){ out.innerHTML = '<div class="ans">Nothing found for \u201c' + q.value.trim() + '\u201d. Try a code like 3150401, or a word from the subject name.</div>'; return; }
+    show(hits.map(subjectCard));
+  }
+  q.addEventListener('input', ask);
+  var go = document.getElementById('go');
+  if (go) go.addEventListener('click', ask);
+  document.querySelectorAll('.ex').forEach(function(b){
+    b.addEventListener('click', function(){ q.value = b.textContent; ask(); });
+  });
+  load();
+})();"""
+
+
+def build_helper():
+    body = f"""<div class="wrap">
+<header class="top"><a class="back" href="../">&larr; All programmes</a>
+<div class="headline" style="margin-top:10px"><h1>Ask the helper</h1></div>
+<div class="search"><input id="q" type="search" placeholder="3150401  ·  what repeats in 3150401  ·  data structures" autocomplete="off"></div>
+</header>
+<div class="fast"><span class="lbl">Try</span>
+<button class="ex chip" type="button">3150401</button>
+<button class="ex chip" type="button">what repeats in 3150401</button>
+<button class="ex chip" type="button">data structures</button></div>
+<main>
+<div id="out"></div>
+<p class="hint" id="hint">Loading the subject list&hellip;</p>
+<div class="note"><b>How this works.</b> No AI and no guessing. The box reads the same lists the site is
+built from: it finds a subject by code or name, and for a code it can show the questions that came back
+in more than one paper. If it cannot find something it says so.</div>
+</main>
+{FOOTER}
+</div>
+<script src="helper.js"></script>"""
+    return shell("Ask the helper — GTU Past Papers",
+                 "Find a GTU subject by code or name, and see which questions repeat, without any guessing.",
+                 BASE_URL + "/helper/", body, up="../")
 
 
 def build_paper(s, p):
@@ -396,9 +577,9 @@ COPY_JS = "(function(){var b=document.getElementById('cp');if(!b)return;\nb.addE
 
 def main():
     archive, subjects, course_family = load()
-    if os.path.isdir(OUT):
+    if os.path.isdir(OUT) and os.path.abspath(OUT) != os.path.abspath(HERE):
         shutil.rmtree(OUT)
-    os.makedirs(OUT)
+    os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "style.css"), "w", encoding="utf-8").write(CSS)
     open(os.path.join(OUT, "filters.js"), "w", encoding="utf-8").write(FILTER_JS)
     open(os.path.join(OUT, "copy.js"), "w", encoding="utf-8").write(COPY_JS)
@@ -431,7 +612,34 @@ def main():
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(build_subject(s))
         urls.append(f"{BASE_URL}/{slug(s['course'])}/{slug(s['code'])}/")
+        rep = REPEATS.get(f'{s["course"]}|{s["code"]}')
+        if rep:
+            rd = os.path.join(d, "repeats")
+            os.makedirs(rd, exist_ok=True)
+            open(os.path.join(rd, "index.html"), "w", encoding="utf-8").write(build_repeats(s, rep))
+            urls.append(f"{BASE_URL}/{slug(s['course'])}/{slug(s['code'])}/repeats/")
 
+
+    # ---- helper: page, script, data
+    hd = os.path.join(OUT, "helper")
+    os.makedirs(hd, exist_ok=True)
+    open(os.path.join(hd, "index.html"), "w", encoding="utf-8").write(build_helper())
+    open(os.path.join(hd, "helper.js"), "w", encoding="utf-8").write(HELPER_JS)
+    urls.append(f"{BASE_URL}/helper/")
+
+    idx = [{"c": s["code"], "k": s["course"], "n": s["name"], "s": s["semester"],
+            "p": len(s["papers"])} for s in subjects]
+    json.dump(idx, open(os.path.join(OUT, "bot-index.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, separators=(",", ":"))
+
+    rep_by_course = defaultdict(dict)
+    for key, rep in REPEATS.items():
+        course, code = key.split("|", 1)
+        rep_by_course[course][code] = [[it["text"], it["count"], it["marks"]]
+                                       for it in rep["items"][:24]]
+    for course, d in rep_by_course.items():
+        json.dump(d, open(os.path.join(OUT, f"bot-repeats-{slug(course)}.json"), "w",
+                          encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
