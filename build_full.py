@@ -30,6 +30,40 @@ RANK = {s: i for i, s in enumerate(SESSION_ORDER)}
 FAMILIES = ["Engineering", "Diploma", "Management", "Computer Applications", "Pharmacy",
             "Science", "Design", "Architecture", "Commerce", "Other"]
 
+# Programme names read off the papers themselves (majority print on each course's papers).
+COURSE_NAMES = {
+    "BA": "Bachelor of Architecture",
+    "BB": "Bachelor of Business Administration",
+    "BE": "Bachelor of Engineering",
+    "BH": "Bachelor of Hotel Management and Catering Technology",
+    "BI": "Bachelor of Interior Design",
+    "BP": "Bachelor of Pharmacy",
+    "BS": "Bachelor of Science (Honours)",
+    "BV": "Bachelor of Vocation",
+    "DA": "Diploma in Architecture",
+    "DB": "Post Graduate Diploma in Bioinformatics",
+    "DH": "Diploma in Engineering",
+    "DI": "Diploma in Engineering",
+    "DP": "Diploma in Pharmacy",
+    "DS": "Post Graduate Diploma in Data Science",
+    "DV": "Diploma in Vocation",
+    "IB": "Master of Science (Industrial Biotechnology)",
+    "IM": "Master of Science (Biotechnology) Integrated",
+    "MC": "Master of Computer Applications",
+    "ME": "Master of Engineering",
+    "MH": "Master of Arts in Hindu Studies",
+    "MP": "Master of Pharmacy",
+    "MR": "Master of Architecture",
+    "PD": "Post Diploma Degree Course",
+    "PR": "Post Graduate Diploma in Intellectual Property Rights",
+}
+
+
+def course_label(c):
+    """Bachelor of Engineering (BE); just BE when the papers print no programme name."""
+    n = COURSE_NAMES.get(c)
+    return f"{n} ({c})" if n else c
+
 
 def esc(t):
     return html.escape(str(t), quote=True)
@@ -161,7 +195,20 @@ li.rep{background:var(--card);border:1px solid var(--line);border-radius:2px;pad
 .yblock{display:block}
 .copy{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--cobalt);background:var(--card);
 border:1px solid var(--line);border-radius:2px;padding:8px 10px;margin-top:8px;cursor:pointer}
-.copy[data-done="1"]{color:var(--paper);background:var(--cobalt);border-color:var(--cobalt)}"""
+.copy[data-done="1"]{color:var(--paper);background:var(--cobalt);border-color:var(--cobalt)}
+.tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.04em;padding:2px 6px;
+border-radius:2px;border:1px solid var(--line);margin-left:6px;white-space:nowrap}
+.tag.latest{color:var(--cobalt);background:var(--tint);border-color:var(--cobalt)}
+.tag.oldcode,.tag.veryold{color:#8A5300;background:#FBEEDC;border-color:#E4C48A}
+@media(prefers-color-scheme:dark){.tag.oldcode,.tag.veryold{color:#F2D49B;background:#3A2E18;border-color:#6B5220}}
+.pc{font-family:var(--mono);font-size:11px;color:var(--out);margin-left:6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.facts div{flex:1 1 64px;border:1px solid var(--line);border-radius:2px;padding:8px 10px;background:var(--paper)}
+.facts b{display:block;font-family:var(--mono);font-size:15px;font-weight:600;color:var(--ink)}
+.facts span{font-family:var(--mono);font-size:10px;color:var(--out);text-transform:uppercase;letter-spacing:.06em}
+.codehist{margin:10px 0 0;padding:9px 11px;border-left:3px solid var(--cobalt);background:var(--tint);
+font-size:12.5px;color:var(--dim);line-height:1.5}
+.codehist b{color:var(--cobalt);font-family:var(--mono)}"""
 
 FOOTER = """  <footer>Made by Integral Help &amp; Sarvam AI &middot; Independent project, not affiliated with GTU.<br>
   Papers link to GTU's own servers &middot;
@@ -190,6 +237,96 @@ def shell_light(title, canonical, body):
 REPEATS = {}
 
 
+def clean_code(code):
+    """GTU's archive has messy file names: '3160621 (1)', '3110015 - Mathematics - 2'."""
+    c = (code or "").strip()
+    c = re.sub(r"\s*\(\d+\)$", "", c)
+    m = re.match(r"^([A-Za-z0-9]+)\s+-\s+", c)
+    if m:
+        c = m.group(1)
+    return c.strip()
+
+
+def clean_name(code, name):
+    n = (name or "").strip()
+    if n and n.upper().startswith(code.upper()) and len(n) > len(code):
+        rest = n[len(code):].lstrip(" -–—:.")
+        if rest:
+            return rest
+    return n
+
+
+def _shape(code):
+    if code.isdigit():
+        return "num"
+    return "2x" if code.upper().startswith("2X") else "alpha"
+
+
+def merge_subjects(subjects):
+    """Same subject under an old code and a new code -> one page.
+
+    Two codes merge when they never share an exam session, or when they share
+    at most two sessions and are from different code schemes (230005 -> BP304TT).
+    Codes that run side by side session after session (two branches that share
+    a subject name) stay apart.
+    """
+    groups = defaultdict(list)
+    for s in subjects:
+        nm = (s["name"] or "").strip().lower()
+        if nm:
+            groups[(s["course"], s["semester"], nm)].append(s)
+
+    redirects, dropped = {}, []
+    for _, grp in groups.items():
+        if len(grp) < 2:
+            continue
+        parent = list(range(len(grp)))
+
+        def find(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+
+        sets = [set(p["session"] for p in g["papers"]) for g in grp]
+        for i in range(len(grp)):
+            for j in range(i + 1, len(grp)):
+                shared = len(sets[i] & sets[j])
+                if shared == 0 or (shared <= 2 and _shape(grp[i]["code"]) != _shape(grp[j]["code"])):
+                    parent[find(i)] = find(j)
+
+        comp = defaultdict(list)
+        for i, g in enumerate(grp):
+            comp[find(i)].append(g)
+
+        for members in comp.values():
+            if len(members) < 2:
+                continue
+
+            def newest(g):
+                return min(RANK.get(p["session"], 99) for p in g["papers"])
+
+            members.sort(key=lambda g: (newest(g), -len(g["papers"]), g["code"]))
+            primary = members[0]
+            first = {g["code"]: max((p["session"] for p in g["papers"]),
+                                    key=lambda x: RANK.get(x, 99)) for g in members}
+            last = {g["code"]: min((p["session"] for p in g["papers"]),
+                                   key=lambda x: RANK.get(x, 99)) for g in members}
+            primary["papers"] = sorted([p for g in members for p in g["papers"]],
+                                       key=lambda r: RANK.get(r["session"], 99))
+            primary["codes"] = [g["code"] for g in members]
+            primary["code_first"] = first
+            primary["code_last"] = last
+            for g in members[1:]:
+                redirects[(g["course"], g["code"])] = primary["code"]
+                g["goes_to"] = primary["code"]
+                dropped.append(g)
+
+    drop_keys = {(g["course"], g["code"]) for g in dropped}
+    kept = [s for s in subjects if (s["course"], s["code"]) not in drop_keys]
+    return kept, redirects, dropped
+
+
 def load():
     archive = json.load(open(os.path.join(HERE, "archive.json"), encoding="utf-8"))["papers"]
     rp = os.path.join(HERE, "repeats.json")
@@ -197,7 +334,7 @@ def load():
         REPEATS.update(json.load(open(rp, encoding="utf-8")))
     named = json.load(open(os.path.join(HERE, "archive-named.json"), encoding="utf-8"))["subjects"]
 
-    info = {(s["course"], s["code"]): s for s in named}
+    info = {(s["course"], clean_code(s["code"])): s for s in named}
     votes = defaultdict(Counter)
     for s in named:
         f = family_of(s.get("programme"))
@@ -207,18 +344,21 @@ def load():
 
     subjects = {}
     for p in archive:
+        p["code"] = clean_code(p["code"])
         key = (p["course"], p["code"])
         s = subjects.setdefault(key, {"course": p["course"], "code": p["code"], "papers": []})
         s["papers"].append(p)
 
     for key, s in subjects.items():
         n = info.get(key, {})
-        s["name"] = (n.get("name") or "").strip()
+        s["name"] = clean_name(s["code"], n.get("name"))
         s["semester"] = (n.get("semester") or "").strip()
         s["family"] = course_family.get(s["course"], "Other")
         s["papers"].sort(key=lambda r: RANK.get(r["session"], 99))
+        s["codes"] = [s["code"]]
 
-    return archive, list(subjects.values()), course_family
+    kept, redirects, dropped = merge_subjects(list(subjects.values()))
+    return archive, kept, course_family, redirects, dropped
 
 
 def build_home(subjects, course_family, archive):
@@ -234,7 +374,8 @@ def build_home(subjects, course_family, archive):
             continue
         rows = "".join(
             f'<li><a class="card" href="{esc(slug(c))}/">'
-            f'<div class="cardtop"><span class="code">{esc(c)}</span>'
+            f'<div class="title">{esc(COURSE_NAMES.get(c) or c)}</div>'
+            f'<div class="cardtop" style="margin-top:8px"><span class="code">{esc(c)}</span>'
             f'<span class="meta">{len(by_course[c])} subjects</span></div>'
             f'</a></li>'
             for c in courses)
@@ -287,30 +428,36 @@ def build_course(course, subs):
             f'<div class="title">{esc(label)}</div></a></li>')
     body = f"""<div class="wrap">
 <header class="top"><a class="back" href="../">&larr; All programmes</a>
-<div class="headline" style="margin-top:10px"><h1>{esc(fam)} &middot; {esc(course)}</h1>
+<div class="headline" style="margin-top:10px"><h1>{esc(course_label(course))}</h1>
 <span class="badge">{len(subs)}</span></div></header>
 <main><div class="rowhead"><h2>Choose a semester</h2><span class="count">{len(by_sem)} semesters</span></div>
 <ul class="grid">{''.join(rows)}</ul></main>
 {FOOTER}
 </div>"""
-    return shell(f"{course} Question Papers — GTU | {fam}",
-                 f"{len(subs)} GTU subjects for {fam} ({course}), by semester.",
+    return shell(f"{COURSE_NAMES.get(course) or course} Question Papers — GTU",
+                 f"{len(subs)} GTU subjects for {course_label(course)}, by semester.",
                  f"{BASE_URL}/{slug(course)}/", body, up="../")
 
 
 def build_semester(course, sem, subs, fam):
-    cards = "".join(
-        f'<li data-search="{esc((s["code"] + " " + s["name"]).lower())}" data-papers="{len(s["papers"])}" data-code="{esc(s["code"])}" data-name="{esc((s["name"] or s["code"]).lower())}">'
-        f'<a class="card" href="../{esc(slug(s["code"]))}/">'
-        f'<div class="cardtop"><span class="code">{esc(s["code"])}</span>'
-        f'<span class="meta">{len(s["papers"])} paper{"s" if len(s["papers"]) != 1 else ""}</span></div>'
-        f'<div class="title{" unnamed" if not s["name"] else ""}">{esc(s["name"] or s["code"])}</div></a></li>'
-        for s in sorted(subs, key=lambda x: x["code"]))
+    def _card(s):
+        codes = s.get("codes") or [s["code"]]
+        n = len(s["papers"])
+        meta = f'{n} paper{"s" if n != 1 else ""}' + (f' \u00b7 {len(codes)} codes' if len(codes) > 1 else "")
+        search = " ".join(codes) + " " + (s["name"] or s["code"])
+        return (f'<li data-search="{esc(search.lower())}" data-papers="{n}" data-code="{esc(s["code"])}" '
+                f'data-name="{esc((s["name"] or s["code"]).lower())}">'
+                f'<a class="card" href="../{esc(slug(s["code"]))}/">'
+                f'<div class="cardtop"><span class="code">{esc(s["code"])}</span>'
+                f'<span class="meta">{esc(meta)}</span></div>'
+                f'<div class="title{" unnamed" if not s["name"] else ""}">{esc(s["name"] or s["code"])}</div></a></li>')
+
+    cards = "".join(_card(s) for s in sorted(subs, key=lambda x: (x["name"] or x["code"]).lower()))
 
     label = f"Semester {sem}" if sem != "?" else "Semester not printed"
     body = f"""<div class="wrap">
 <header class="top"><a class="back" href="../">&larr; {esc(course)} semesters</a>
-<div class="headline" style="margin-top:10px"><h1>{esc(fam)} &middot; {esc(course)} &middot; {esc(label)}</h1>
+<div class="headline" style="margin-top:10px"><h1>{esc(course_label(course))} &middot; {esc(label)}</h1>
 <span class="badge">{len(subs)}</span></div>
 <div class="search"><input id="q" type="search" placeholder="Search subject or code" autocomplete="off"></div>
 </header>
@@ -348,21 +495,51 @@ arr.forEach(function(li){{list.appendChild(li);}});}});}})();</script>"""
                  body, up="../../")
 
 
+TAG_OLD_YEAR = 2017
+
+TRAIL = ("of", "for", "the", "in", "to", "by", "and", "from", "with", "on", "at", "is", "are",
+         "that", "which", "as", "a", "an", "or", "into", "over", "between", "under", "about",
+         "using", "following", "given", "where", "when", "such")
+TRAIL_RE = re.compile(r"(?i)\b(" + "|".join(TRAIL) + r")\s*$")
+
+
+def fix_text(t):
+    """A question cut off mid-sentence gets a dots mark: the formula was a picture in the PDF."""
+    t = (t or "").strip()
+    if not t:
+        return "\u2026"
+    if TRAIL_RE.search(t) or t.endswith(("=", ":", ",", "(", "-", "\u2013")):
+        return t + " \u2026"
+    return t
+
+
 def build_subject(s):
     groups = defaultdict(list)
     for p in s["papers"]:
         groups[year_of(p["session"])].append(p)
 
+    primary = s["code"]
+    codes = s.get("codes") or [primary]
+    multi = len(codes) > 1
+    newest = s["papers"][0]["session"] if s["papers"] else ""
+
     blocks = []
-    newest_year = max(groups) if groups else ""
     for year in sorted(groups, reverse=True):
         rows = []
-        for i, p in enumerate(groups[year]):
-            latest = '<span class="latest">Latest</span>' if i == 0 and year == newest_year else ""
+        for p in groups[year]:
+            tags = ""
+            if p["session"] == newest:
+                tags += '<span class="tag latest">Latest</span>'
+            if p["code"] != primary:
+                tags += '<span class="tag oldcode">Old code</span>'
+            if year.isdigit() and int(year) <= TAG_OLD_YEAR:
+                tags += '<span class="tag veryold">Very old</span>'
             season = "Winter" if p["session"].upper().startswith("W") else "Summer"
+            pcode = f'<span class="pc">{esc(p["code"])}</span>' if multi else ""
+            anchor = esc(slug(p["session"])) + ("-" + esc(slug(p["code"])) if multi else "")
             rows.append(
-                f'<li id="{esc(slug(p["session"]))}" data-season="{season}">'
-                f'<div><span class="sesname">{esc(session_label(p["session"]))}</span>{latest}</div>'
+                f'<li id="{anchor}" data-season="{season}">'
+                f'<div><span class="sesname">{esc(session_label(p["session"]))}</span>{pcode}{tags}</div>'
                 f'<a class="open" href="{esc(p["url"])}" target="_blank" rel="noopener">Open</a></li>')
         blocks.append(f'<section class="yblock" data-year="{esc(year)}">'
                       f'<h2 class="year">{esc(year)} &middot; {len(rows)}</h2>'
@@ -376,32 +553,64 @@ def build_subject(s):
              + "".join(f'<button class="chip" data-season="" data-year="{esc(y)}" aria-pressed="false">{esc(y)}</button>'
                        for y in years) + '</div>')
 
-    rep = REPEATS.get(f'{s["course"]}|{s["code"]}')
-    rep_link = (f'<a class="replink" href="repeats/"><b>What repeats</b> &middot; '
-                f'{len(rep["items"])} questions seen in more than one of the {rep["papers"]} papers &rarr;</a>'
-                if rep else "")
+    reps = []
+    for c in codes:
+        rep = REPEATS.get(f'{s["course"]}|{c}')
+        if not rep:
+            continue
+        href = "repeats/" if c == primary else f'../{esc(slug(c))}/repeats/'
+        reps.append(f'<a class="replink" href="{href}"><b>What repeats</b> &middot; '
+                    f'{len(rep["items"])} questions seen in more than one of the {rep["papers"]} '
+                    f'{esc(c)} papers &rarr;</a>')
+    rep_link = "".join(reps)
+
     n = len(s["papers"])
-    meta = " · ".join(x for x in [s["family"], s["course"],
-                                  f"Sem {s['semester']}" if s["semester"] else ""] if x)
+    nsess = len({p["session"] for p in s["papers"]})
+    meta = " \u00b7 ".join(x for x in [s["family"], course_label(s["course"]),
+                                     f"Sem {s['semester']}" if s["semester"] else ""] if x)
+
+    hist = ""
+    if multi:
+        parts = []
+        for c in codes:
+            if c == primary:
+                parts.append(f'<b>{esc(c)}</b> from {esc(session_label(s.get("code_first", {}).get(c, "")))}')
+            else:
+                parts.append(f'<b>{esc(c)}</b> till {esc(session_label(s.get("code_last", {}).get(c, "")))}')
+        hist = f'<p class="codehist">Code changed &mdash; {", ".join(parts)}. Both codes are the same subject.</p>'
+
+    facts = ('<div class="facts">'
+             f'<div><b>{n}</b><span>paper{"s" if n != 1 else ""}</span></div>'
+             f'<div><b>{nsess}</b><span>session{"s" if nsess != 1 else ""}</span></div>'
+             f'<div><b>{len(codes)}</b><span>code{"s" if len(codes) != 1 else ""}</span></div>'
+             f'<div><b>{esc(session_label(s["papers"][-1]["session"]))}</b><span>oldest</span></div>'
+             '</div>')
+
+    old_note = ""
+    if multi:
+        olds = ", ".join(esc(c) for c in codes[1:])
+        old_note = f' Papers printed under the old code {olds} sit in the same list, marked Old code.'
+
     body = f"""<div class="wrap">
-<header class="top"><a class="back" href="../">&larr; {esc(s["course"])} subjects</a></header>
+<header class="top"><a class="back" href="../">&larr; {esc(course_label(s["course"]))} subjects</a></header>
 <main>
-<div class="titleblock"><div class="cardtop"><span class="code">{esc(s["code"])}</span>
+<div class="titleblock"><div class="cardtop"><span class="code">{esc(primary)}</span>
 <span class="meta">{esc(meta)}</span></div>
 <h1>{esc(s["name"] or s["code"])}</h1>
-<p class="sub">{n} paper{"s" if n != 1 else ""} &middot; {esc(session_label(s["papers"][0]["session"]))} to {esc(session_label(s["papers"][-1]["session"]))}</p></div>
+<p class="sub">{n} paper{"s" if n != 1 else ""} &middot; {esc(session_label(s["papers"][0]["session"]))} to {esc(session_label(s["papers"][-1]["session"]))}</p>
+{hist}{facts}</div>
     {rep_link}
     {chips}
 {''.join(blocks)}
-<div class="note"><b>What this page is.</b> Every GTU question paper for <b>{esc(s["code"])}</b> that the
-university archive lists, newest first. Each paper opens on GTU's own servers.</div>
+<div class="note"><b>What this page is.</b> Every GTU question paper for <b>{esc(primary)}</b> that the
+university archive lists, newest first. Each paper opens on GTU's own servers.{old_note}</div>
 </main>
 {FOOTER}
 </div>
 <script src="../../filters.js"></script>"""
-    return shell(f"{s['code']} {s['name']} Question Papers — GTU",
-                 f"All {n} GTU question papers for {s['code']} {s['name']}, newest first.",
-                 f"{BASE_URL}/{slug(s['course'])}/{slug(s['code'])}/", body, up="../../")
+    return shell(f"{primary} {s['name']} Question Papers — GTU",
+                 f"All {n} GTU question papers for {primary} {s['name']}, newest first.",
+                 f"{BASE_URL}/{slug(s['course'])}/{slug(primary)}/", body, up="../../")
 
 
 def build_repeats(s, rep):
@@ -414,7 +623,7 @@ def build_repeats(s, rep):
         rows.append(
             f'<li class="rep"><div class="reptop"><span class="repcount">{it["count"]} of {rep["papers"]}</span>'
             f'<span class="repmarks">{esc(it["marks"])} marks</span></div>'
-            f'<div class="reptext">{esc(it["text"])}</div>'
+            f'<div class="reptext">{esc(fix_text(it["text"]))}</div>'
             f'<div class="repses">{chips}</div></li>')
 
     body = f"""<div class="wrap">
@@ -427,7 +636,9 @@ def build_repeats(s, rep):
 <ul class="rep-list">{''.join(rows)}</ul>
 <div class="note"><b>How this is counted.</b> Every question printed in the {rep["papers"]} papers listed for
 {esc(s["code"])} was read, and questions with the same wording were grouped. The count is how many papers
-that question appeared in. Tap a session to open the paper it came from and check it yourself.</div>
+that question appeared in. Tap a session to open the paper it came from and check it yourself.
+A question ending in &hellip; is cut off &mdash; the formula or figure was a picture in GTU's PDF, so it did not
+come through as text.</div>
 </main>
 {FOOTER}
 </div>"""
@@ -576,7 +787,7 @@ COPY_JS = "(function(){var b=document.getElementById('cp');if(!b)return;\nb.addE
 
 
 def main():
-    archive, subjects, course_family = load()
+    archive, subjects, course_family, redirects, dropped = load()
     if os.path.isdir(OUT) and os.path.abspath(OUT) != os.path.abspath(HERE):
         shutil.rmtree(OUT)
     os.makedirs(OUT, exist_ok=True)
@@ -620,6 +831,28 @@ def main():
             urls.append(f"{BASE_URL}/{slug(s['course'])}/{slug(s['code'])}/repeats/")
 
 
+    # ---- old codes: their repeats page stays, the subject page redirects
+    for old in dropped:
+        rep = REPEATS.get(f'{old["course"]}|{old["code"]}')
+        if not rep:
+            continue
+        rd = os.path.join(OUT, slug(old["course"]), slug(old["code"]), "repeats")
+        os.makedirs(rd, exist_ok=True)
+        open(os.path.join(rd, "index.html"), "w", encoding="utf-8").write(build_repeats(old, rep))
+
+    for (course, old), primary in redirects.items():
+        d = os.path.join(OUT, slug(course), slug(old))
+        os.makedirs(d, exist_ok=True)
+        target = f"../{slug(primary)}/"
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            f'<title>{esc(old)} has moved | GTU Past Papers</title>'
+            f'<link rel="canonical" href="{BASE_URL}/{slug(course)}/{slug(primary)}/">'
+            f'<meta http-equiv="refresh" content="0; url={target}">'
+            '<meta name="robots" content="noindex"></head><body>'
+            f'<p>This subject is now at <a href="{target}">{esc(primary)}</a>.</p>'
+            '</body></html>')
+
     # ---- helper: page, script, data
     hd = os.path.join(OUT, "helper")
     os.makedirs(hd, exist_ok=True)
@@ -635,7 +868,7 @@ def main():
     rep_by_course = defaultdict(dict)
     for key, rep in REPEATS.items():
         course, code = key.split("|", 1)
-        rep_by_course[course][code] = [[it["text"], it["count"], it["marks"]]
+        rep_by_course[course][code] = [[fix_text(it["text"]), it["count"], it["marks"]]
                                        for it in rep["items"][:24]]
     for course, d in rep_by_course.items():
         json.dump(d, open(os.path.join(OUT, f"bot-repeats-{slug(course)}.json"), "w",
