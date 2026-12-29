@@ -386,6 +386,11 @@ def build_home(subjects, course_family, archive):
 <div class="headline"><h1>GTU Past Papers</h1><span class="badge">{len(subjects)}</span></div>
 <div class="search"><input id="q" type="search" placeholder="Search a subject — Data Structures" autocomplete="off"></div>
 </header>
+<div class="tri">
+<span class="tri-s"></span>
+<span class="tri-w"><span class="chakra"></span><b>Let&rsquo;s make India great again</b></span>
+<span class="tri-g"></span>
+</div>
 <div class="fast"><span class="lbl">Fastest</span>
 <a href="be/sem-3/">BE · Sem 3</a><a href="be/sem-5/">BE · Sem 5</a>
 <a href="di/">DI · Diploma</a><a href="mb/">MBA</a>
